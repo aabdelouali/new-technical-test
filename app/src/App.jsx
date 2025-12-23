@@ -2,6 +2,7 @@ import { useEffect, useState } from "react"
 import { BrowserRouter, Navigate, Outlet, Route, Routes } from "react-router-dom"
 import { Toaster } from "react-hot-toast"
 import * as Sentry from "@sentry/browser"
+import { Projects, ProjectDetails } from "@/scenes/projects"
 
 import Auth from "@/scenes/auth"
 import Home from "@/scenes/home"
@@ -27,8 +28,11 @@ export default function App() {
           <Route path="/auth/*" element={<Auth />} />
         </Route>
         <Route element={<UserLayout />}>
-          <Route path="/" element={<Home />} />
-        </Route>
+  <Route path="/" element={<Home />} />
+  <Route path="/projects" element={<Projects />} />
+  <Route path="/projects/:id" element={<ProjectDetails />} />
+</Route>
+
         <Route path="*" element={<Navigate to="/" />} />
       </Routes>
       <Toaster position="top-center" />

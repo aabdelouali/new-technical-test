@@ -17,7 +17,13 @@ if (ENVIRONMENT === "development") {
 
 require("./services/mongo");
 
-app.use(cors({ credentials: true, origin: [APP_URL, "your production url because sometimes theres a cors issue"] }));
+app.use(
+  cors({
+    credentials: true,
+    origin: [APP_URL, "your production url because sometimes theres a cors issue"],
+  })
+);
+
 app.use(cookieParser());
 app.use(bodyParser.json({ limit: "50mb" }));
 app.use(bodyParser.urlencoded({ limit: "50mb", extended: true }));
@@ -34,6 +40,9 @@ app.get("/", async (req, res) => {
 app.use("/user", require("./controllers/user"));
 app.use("/file", require("./controllers/file"));
 app.use("/dummy", require("./controllers/dummy_controller"));
+
+app.use("/project", require("./controllers/project"));
+app.use("/expense", require("./controllers/expense"));
 
 setupErrorHandler(app);
 require("./services/passport")(app);

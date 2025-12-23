@@ -1,16 +1,21 @@
 import React, { useEffect, useState } from "react"
-import { Link } from "react-router-dom"
+import { Link, useLocation } from "react-router-dom"
 import { AiOutlineHome } from "react-icons/ai"
+import { AiOutlineProject } from "react-icons/ai"
 
-const MENU = [{ title: "Home", to: "/home", logo: <AiOutlineHome className="h-6 w-6" /> }]
+const MENU = [
+  { title: "Home", to: "/", logo: <AiOutlineHome className="h-6 w-6" /> },
+  { title: "Projects", to: "/projects", logo: <AiOutlineProject className="h-6 w-6" /> }
+]
 
 const Navbar = () => {
+  const location = useLocation()
   const [selected, setSelected] = useState(0)
 
   useEffect(() => {
-    const index = MENU.findIndex(e => location.pathname.includes(e.to))
-    setSelected(index)
-  }, [location])
+    const index = MENU.findIndex(e => location.pathname.startsWith(e.to))
+    setSelected(index === -1 ? 0 : index)
+  }, [location.pathname])
 
   return (
     <div className="h-screen bg-primary">
@@ -20,7 +25,9 @@ const Navbar = () => {
             <Link
               to={menu.to}
               key={menu.title}
-              className={`w-full mb-3 px-3 py-3 rounded flex items-center ${selected === index ? "bg-white text-primary" : "text-white hover:bg-white hover:text-primary"}`}
+              className={`w-full mb-3 px-3 py-3 rounded flex items-center ${
+                selected === index ? "bg-white text-primary" : "text-white hover:bg-white hover:text-primary"
+              }`}
               onClick={() => setSelected(index)}
             >
               {menu.logo}
